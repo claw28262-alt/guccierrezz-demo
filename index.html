@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alan Gutiérrez - Tattoo Artist | @guccierrezz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #8b0000;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #8b0000;
+        }
+
+        .lang-toggle {
+            background: #8b0000;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #a00000;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)),
+                        radial-gradient(circle at 50% 50%, #1a0000 0%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #8b0000;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            background: #8b0000;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #a00000;
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 4rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #8b0000;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b0000;
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            color: #8b0000;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #1a1a1a;
+            border-top: 1px solid #333;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #8b0000;
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin: 1rem;
+            transition: color 0.3s;
+        }
+
+        .instagram-link:hover {
+            color: #a00000;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #8b0000;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            color: #8b0000;
+            font-weight: bold;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hidden class for language toggle */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Alan Gutiérrez</div>
+            <ul class="nav-menu">
+                <li><a href="#home" data-en="Home" data-es="Inicio">Home</a></li>
+                <li><a href="#about" data-en="About" data-es="Acerca">About</a></li>
+                <li><a href="#portfolio" data-en="Portfolio" data-es="Portafolio">Portfolio</a></li>
+                <li><a href="#testimonials" data-en="Testimonials" data-es="Testimonios">Testimonials</a></li>
+                <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
+                <li><button class="lang-toggle" onclick="toggleLanguage()">ES</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Alan Gutiérrez</h1>
+            <p data-en="Black & Grey Realism Specialist | CDMX | International Guest Spots" 
+               data-es="Especialista en Realismo Negro y Gris | CDMX | Guest Spots Internacionales">
+               Black & Grey Realism Specialist | CDMX | International Guest Spots
+            </p>
+            <a href="#contact" class="cta-button" data-en="Book Your Session" data-es="Reserva tu Sesión">Book Your Session</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 data-en="About the Artist" data-es="Sobre el Artista">About the Artist</h2>
+        <p data-en="Based in Mexico City with over 11,000 followers on Instagram (@guccierrezz), Alan Gutiérrez is a master of black and grey realism. Specializing in San Judas, portraits, religious imagery, and Chicano-style artwork, Alan brings depth, emotion, and incredible detail to every piece." 
+           data-es="Con sede en la Ciudad de México y más de 11,000 seguidores en Instagram (@guccierrezz), Alan Gutiérrez es un maestro del realismo en negro y gris. Especializado en San Judas, retratos, imágenes religiosas y arte estilo Chicano, Alan aporta profundidad, emoción y detalles increíbles a cada pieza.">
+           Based in Mexico City with over 11,000 followers on Instagram (@guccierrezz), Alan Gutiérrez is a master of black and grey realism. Specializing in San Judas, portraits, religious imagery, and Chicano-style artwork, Alan brings depth, emotion, and incredible detail to every piece.
+        </p>
+        <p data-en="Available for international guest spots and collaborations. Each tattoo tells a story, crafted with precision and passion that reflects the rich cultural heritage of Chicano art." 
+           data-es="Disponible para guest spots internacionales y colaboraciones. Cada tatuaje cuenta una historia, elaborado con precisión y pasión que refleja la rica herencia cultural del arte Chicano.">
+           Available for international guest spots and collaborations. Each tattoo tells a story, crafted with precision and passion that reflects the rich cultural heritage of Chicano art.
+        </p>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+        <h2 data-en="Portfolio" data-es="Portafolio">Portfolio</h2>
+        <p data-en="Explore a selection of black and grey realism masterpieces" 
+           data-es="Explora una selección de obras maestras de realismo en negro y gris">
+           Explore a selection of black and grey realism masterpieces
+        </p>
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <span data-en="San Judas Portrait" data-es="Retrato de San Judas">San Judas Portrait</span>
+                </div>
+                <div class="portfolio-info">
+                    <h3 data-en="Sacred Realism" data-es="Realismo Sagrado">Sacred Realism</h3>
+                    <p data-en="Detailed religious imagery with deep emotional connection" 
+                       data-es="Imágenes religiosas detalladas con profunda conexión emocional">
+                       Detailed religious imagery with deep emotional connection
+                    </p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <span data-en="Chicano Style Portrait" data-es="Retrato Estilo Chicano">Chicano Style Portrait</span>
+                </div>
+                <div class="portfolio-info">
+                    <h3 data-en="Cultural Heritage" data-es="Herencia Cultural">Cultural Heritage</h3>
+                    <p data-en="Authentic Chicano artistry with bold contrast and storytelling" 
+                       data-es="Arte Chicano auténtico con contraste audaz y narrativa">
+                       Authentic Chicano artistry with bold contrast and storytelling
+                    </p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <span data-en="Realistic Portrait" data-es="Retrato Realista">Realistic Portrait</span>
+                </div>
+                <div class="portfolio-info">
+                    <h3 data-en="Photorealism" data-es="Fotorrealismo">Photorealism</h3>
+                    <p data-en="Incredible attention to detail bringing portraits to life" 
+                       data-es="Increíble atención al detalle dando vida a los retratos">
+                       Incredible attention to detail bringing portraits to life
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <h2 data-en="Client Testimonials" data-es="Testimonios de Clientes">Client Testimonials</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <div class="testimonial-text" data-en="&quot;Alan's work is absolutely incredible. The detail in my San Judas tattoo is beyond what I imagined. Every line tells a story.&quot;" 
+                     data-es="&quot;El trabajo de Alan es absolutamente increíble. El detalle en mi tatuaje de San Judas está más allá de lo que imaginé. Cada línea cuenta una historia.&quot;">
+                     "Alan's work is absolutely incredible. The detail in my San Judas tattoo is beyond what I imagined. Every line tells a story."
+                </div>
+                <div class="testimonial-author">- Miguel R., CDMX</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text" data-en="&quot;Professional, talented, and passionate about his craft. The portrait of my grandmother came out perfect. Highly recommended!&quot;" 
+                     data-es="&quot;Profesional, talentoso y apasionado por su arte. El retrato de mi abuela salió perfecto. ¡Altamente recomendado!&quot;">
+                     "Professional, talented, and passionate about his craft. The portrait of my grandmother came out perfect. Highly recommended!"
+                </div>
+                <div class="testimonial-author">- Sofia M., Los Angeles</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text" data-en="&quot;I flew from Chicago to get tattooed by Alan and it was worth every penny. True Chicano artistry at its finest.&quot;" 
+                     data-es="&quot;Volé desde Chicago para tatuarme con Alan y valió cada peso. Verdadero arte Chicano en su máxima expresión.&quot;">
+                     "I flew from Chicago to get tattooed by Alan and it was worth every penny. True Chicano artistry at its finest."
+                </div>
+                <div class="testimonial-author">- Carlos D., Chicago</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <h2 data-en="Book Your Session" data-es="Reserva tu Sesión">Book Your Session</h2>
+        <p data-en="Ready to bring your vision to life? Contact me through Instagram to discuss your next tattoo." 
+           data-es="¿Listo para dar vida a tu visión? Contáctame a través de Instagram para discutir tu próximo tatuaje.">
+           Ready to bring your vision to life? Contact me through Instagram to discuss your next tattoo.
+        </p>
+        <div class="contact-info">
+            <a href="https://instagram.com/guccierrezz" class="instagram-link" target="_blank">
+                <span>📸</span>
+                <span data-en="Follow @guccierrezz on Instagram" data-es="Sigue @guccierrezz en Instagram">Follow @guccierrezz on Instagram</span>
+            </a>
+            <p data-en="🇲🇽 Based in CDMX | International guest spots available" 
+               data-es="🇲🇽 Con sede en CDMX | Guest spots internacionales disponibles">
+               🇲🇽 Based in CDMX | International guest spots available
+            </p>
+            <p data-en="💌 DM for bookings and consultations" 
+               data-es="💌 DM para reservas y consultas">
+               💌 DM for bookings and consultations
+            </p>
+        </div>
+    </section>
+
+    <script>
+        let isSpanish = false;
+
+        function toggleLanguage() {
+            isSpanish = !isSpanish;
+            const elements = document.querySelectorAll('[data-en][data-es]');
+            const button = document.querySelector('.lang-toggle');
+            
+            elements.forEach(element => {
+                if (isSpanish) {
+                    element.textContent = element.getAttribute('data-es');
+                } else {
+                    element.textContent = element.getAttribute('data-en');
+                }
+            });
+            
+            button.textContent = isSpanish ? 'EN' : 'ES';
+            document.documentElement.lang = isSpanish ? 'es' : 'en';
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
